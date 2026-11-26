@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valuraudat – verkkotehtävät | Materiaalitekniikka</title>
+<style>
+:root{
+  --p:#542583; --p2:#6d3aa0; --y:#FFF000; --l:#ECE6F3; --l2:#F6F2FA;
+  --dark:#1E1E1E; --grey:#595959; --ok:#1d7a3a; --okbg:#e5f4ea; --bad:#b3261e; --badbg:#fbe9e7;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;color:var(--dark);background:#fff;line-height:1.5;font-size:17px}
+a{color:var(--p)}
+header.top{background:var(--p);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top .wrap{padding:0}
+.brand{font-weight:700;letter-spacing:.06em;font-size:14px;opacity:.9}
+h1{margin:6px 0 6px;font-size:34px;line-height:1.15}
+.sub{margin:0;opacity:.92}
+.scorebar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e4dcef;box-shadow:0 2px 6px rgba(84,37,131,.06)}
+.scorebar .wrap{display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.meter{flex:1;min-width:160px;height:12px;background:var(--l);border-radius:99px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--p);transition:width .4s}
+.scoretxt{font-weight:700;color:var(--p);white-space:nowrap}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--l2);color:var(--p);border:1px solid var(--l)}
+nav.toc a.done{background:var(--p);color:#fff}
+main{padding:10px 0 60px}
+.intro{background:var(--l2);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.intro h2{margin:0 0 6px;font-size:20px;color:var(--p)}
+.intro ul{margin:6px 0 0;padding-left:20px}
+.namebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.namebox input{flex:1;min-width:200px}
+section.task{border:1px solid #e4dcef;border-radius:var(--r);margin:26px 0;overflow:hidden}
+.thead{background:var(--l);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.thead h2{margin:0;font-size:21px;color:var(--p);line-height:1.25}
+.thead p{margin:4px 0 0;color:var(--grey);font-size:15px}
+.tpts{margin-left:auto;font-weight:700;color:var(--p);white-space:nowrap;font-size:15px;padding-top:4px}
+.tbody{padding:18px 20px}
+.item{padding:12px 0;border-bottom:1px dashed #e4dcef}
+.item:last-child{border-bottom:0}
+.q{font-weight:700;margin-bottom:8px}
+.q small{font-weight:400;color:var(--grey)}
+.row{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:12px;align-items:center}
+@media (max-width:640px){nav.toc{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.scorebar .wrap{gap:8px;padding:8px 14px}.row{grid-template-columns:1fr}.thead{flex-wrap:wrap}.tpts{margin-left:56px}h1{font-size:27px}}
+.term{font-weight:700;color:var(--p)}
+select,input[type=text],input[type=number]{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #c9b9de;border-radius:9px;background:#fff;color:var(--dark);max-width:100%}
+select{width:100%}
+input[type=number]{width:140px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:var(--p)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1.5px solid #e4dcef;border-radius:10px;cursor:pointer;background:#fff}
+.opts label:hover{border-color:#c9b9de;background:var(--l2)}
+.opts input{margin-top:4px;accent-color:var(--p)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{padding:6px 12px;border:1.5px solid #c9b9de;border-radius:99px;cursor:pointer;font-size:15px;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--p);color:#fff;border-color:var(--p)}
+.seg label:has(input:focus-visible){outline:3px solid var(--y)}
+.unit{color:var(--grey);margin-left:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-size:16px;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:2px solid var(--p)}
+.b1{background:var(--p);color:#fff}
+.b1:hover{background:var(--p2)}
+.b2{background:#fff;color:var(--p)}
+.b2:hover{background:var(--l2)}
+.fb{margin-top:8px;padding:8px 12px;border-radius:9px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad);border-left:4px solid var(--bad)}
+.fb .ex{color:var(--dark);display:block;margin-top:3px}
+.item.ok .q::before{content:"✓ ";color:var(--ok)}
+.item.bad .q::before{content:"✗ ";color:var(--bad)}
+.summary{margin-top:14px;font-weight:700;color:var(--p);display:none}
+.summary.show{display:block}
+.micro{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.mcard{border:1px solid #e4dcef;border-radius:12px;padding:12px}
+.mcard svg{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:10px;border:1px solid #d9d0e6}
+.mcard .lbl{font-weight:700;color:var(--p);margin-bottom:6px}
+.mcard select{margin-top:6px}
+.sortlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sortlist li{display:flex;align-items:center;gap:10px;border:1.5px solid #e4dcef;border-radius:10px;padding:8px 10px;background:#fff}
+.sortlist li .pos{flex:none;width:28px;height:28px;border-radius:50%;background:var(--l);color:var(--p);font-weight:700;display:flex;align-items:center;justify-content:center}
+.sortlist li .txt{flex:1}
+.sortlist li button{padding:4px 10px;font-size:15px;border-width:1.5px}
+.sortlist li.ok{border-color:var(--ok);background:var(--okbg)}
+.sortlist li.bad{border-color:var(--bad);background:var(--badbg)}
+.hint{font-size:15px;color:var(--grey);background:var(--l2);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.formula{font-family:"Courier New",monospace;background:var(--l2);padding:8px 12px;border-radius:8px;display:inline-block;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--grey);margin:4px 0 14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid #999}
+.final{background:var(--p);color:#fff;border-radius:var(--r);padding:22px;margin:30px 0}
+.final h2{margin:0 0 8px;color:var(--y)}
+.final textarea{width:100%;min-height:150px;font-family:"Courier New",monospace;font-size:14px;border-radius:9px;padding:10px;border:0;margin-top:10px}
+.final .b2{border-color:#fff}
+footer{color:var(--grey);font-size:14px;border-top:1px solid #e4dcef;padding:20px 0 40px}
+.reflect textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border:1.5px solid #c9b9de;border-radius:9px}
+.model{display:none;margin-top:10px;background:var(--l2);border-left:4px solid var(--p);padding:10px 14px;border-radius:9px}
+.model.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">SEAMK · MATERIAALITEKNIIKKA</div>
+    <h1>Valuraudat – verkkotehtävät</h1>
+    <p class="sub">Grafiitin muodot, kiderakenne, standardilajit, lämpökäsittely ja materiaalivalinta</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="wrap">
+    <div class="scoretxt" id="scoreTxt">0 / 0 p</div>
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <nav class="toc" id="toc" aria-label="Tehtävät"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h2>Ohjeet</h2>
+    <ul>
+      <li>Tehtävät perustuvat luennon <i>Valuraudat</i> aineistoon (Konetekniikan materiaalioppi, luku 8).</li>
+      <li>Vastaa tehtävään ja paina <b>Tarkista</b>. Saat palautteen ja selityksen jokaisesta kohdasta. Voit korjata vastauksia ja tarkistaa uudelleen.</li>
+      <li>Kun olet valmis, siirry sivun loppuun ja kopioi tulosyhteenveto palautettavaksi opettajan ohjeen mukaan.</li>
+      <li>Arvioitu kesto noin 60–75 minuuttia.</li>
+    </ul>
+    <div class="namebox">
+      <label for="sname"><b>Nimi:</b></label>
+      <input type="text" id="sname" placeholder="Etunimi Sukunimi" autocomplete="name">
+    </div>
+  </div>
+
+  <div id="tasks"></div>
+
+  <section class="task reflect" id="t-pohdi">
+    <div class="thead"><div class="num">10</div><div><h2>Pohdi ja perustele</h2><p>Kirjoita lyhyt vastaus (3–6 virkettä). Vertaa sen jälkeen mallivastaukseen. Tätä tehtävää ei pisteytetä automaattisesti.</p></div></div>
+    <div class="tbody">
+      <p class="q">Suunnittelet raskaan työstökoneen runkoa. Kollega ehdottaa hitsattua teräsrakennetta, sinä valurautaa EN-GJL-250. Perustele valintasi ja kerro, mitä sinun on otettava huomioon rungon muotoilussa.</p>
+      <label for="refl" class="hint" style="display:block">Oma vastaus</label>
+      <textarea id="refl"></textarea>
+      <div class="btns"><button class="b2" id="showModel">Näytä mallivastaus</button></div>
+      <div class="model" id="model">
+        <b>Mallivastaus:</b> Suomugrafiittirauta vaimentaa värähtelyjä paremmin kuin teräs, joten koneistuksesta tulee tarkempaa. Se on halpa, valettavissa monimutkaisiin muotoihin (ontelot, rivat) ja mittapysyvä. Lisäksi grafiitti tekee siitä loviherkkyydeltään pienen. Toisaalta se on heikko vedossa (vetomurtolujuus vain n. 1/3 teräksen murtolujuudesta) ja huonosti hitsattava. Siksi rivat ja muodot suunnitellaan niin, että ne ovat <b>puristuksella</b>, eikä rakenteeseen suunnitella hitsausta. Seinämäherkkyys on huomioitava: paksut ja ohuet kohdat saavat eri lujuuden, ja ohuet särmät voivat jähmettyä koviksi. Mahdollisimman tasainen seinämänpaksuus helpottaa valua ja koneistusta.
+      </div>
+    </div>
+  </section>
+
+  <div class="final" id="final">
+    <h2>Tulosyhteenveto</h2>
+    <p id="finalTxt">Tarkista tehtävät, niin yhteenveto päivittyy tähän.</p>
+    <div class="btns">
+      <button class="b1" style="background:var(--y);color:var(--p);border-color:var(--y)" id="makeSum">Luo yhteenveto</button>
+      <button class="b2" id="copySum">Kopioi leikepöydälle</button>
+      <button class="b2" id="resetAll">Aloita alusta</button>
+    </div>
+    <textarea id="sumOut" readonly aria-label="Tulosyhteenveto"></textarea>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Lähde: Tuomikoski, J. Valuraudat. Teoksessa Koivisto, K. ym. <i>Konetekniikan materiaalioppi</i>. Edita, luku 8, s. 150–162; SFS-EN 1561, SFS-EN 1562, SFS-EN 1563, EN 1564.<br>
+    Mikrorakennekuvat ovat periaatteellisia piirroksia, eivät todellisia mikroskooppikuvia. · SeAMK, Materiaalitekniikka.
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ---------- apuvälineet ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const R0=rng(20261126);
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="html")e.innerHTML=v;else if(k==="cls")e.className=v;else e.setAttribute(k,v)}kids.forEach(k=>e.append(k));return e}
+function fbSet(box,ok,msg,ex){box.className="fb show "+(ok?"ok":"bad");box.innerHTML=(ok?"Oikein. ":"Ei aivan. ")+(msg||"")+(ex?`<span class="ex">${ex}</span>`:"")}
+const num=v=>parseFloat(String(v).replace(",",".").replace(/\s/g,""));
+const store={get(k){try{return JSON.parse(localStorage.getItem("vr_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("vr_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- mikrorakennepiirrokset ---------- */
+function microSVG(kind,seed){
+  const r=rng(seed),W=320,H=220;let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Periaatteellinen mikrorakennepiirros">`;
+  const bg={suomu:"#b9b2a8",pallo:"#c7c0b5",tylppa:"#bdb6ab",temper:"#c9c3b9",valk:"#8f877d"}[kind];
+  s+=`<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  // perliittiraita taustaan
+  for(let i=0;i<70;i++){const x=r()*W,y=r()*H,a=r()*3.14,l=8+r()*16;s+=`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*l}" y2="${y+Math.sin(a)*l}" stroke="#a39b90" stroke-width="1.2" opacity=".55"/>`}
+  if(kind==="suomu"){
+    for(let i=0;i<26;i++){let x=r()*W,y=r()*H,a=r()*Math.PI*2,d=`M${x.toFixed(1)} ${y.toFixed(1)}`;const n=2+Math.floor(r()*3);
+      for(let k=0;k<n;k++){a+= (r()-.5)*1.1;const l=14+r()*20;const cx=x+Math.cos(a+.4)*l*.6,cy=y+Math.sin(a+.4)*l*.6;x+=Math.cos(a)*l;y+=Math.sin(a)*l;d+=` Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}
+      s+=`<path d="${d}" fill="none" stroke="#1f1d1b" stroke-width="${(1.8+r()*1.6).toFixed(1)}" stroke-linecap="round"/>`}
+  }else if(kind==="pallo"){
+    for(let i=0;i<18;i++){const x=12+r()*(W-24),y=12+r()*(H-24),rr=5+r()*7;
+      s+=`<circle cx="${x}" cy="${y}" r="${rr+6+r()*4}" fill="#ece8e1"/><circle cx="${x}" cy="${y}" r="${rr}" fill="#1f1d1b"/>`}
+  }else if(kind==="tylppa"){
+    for(let i=0;i<20;i++){let x=r()*W,y=r()*H,a=r()*Math.PI*2,d=`M${x.toFixed(1)} ${y.toFixed(1)}`;
+      for(let k=0;k<3;k++){a+=(r()-.5)*1.6;const l=6+r()*7;x+=Math.cos(a)*l;y+=Math.sin(a)*l;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}
+      s+=`<path d="${d}" fill="none" stroke="#1f1d1b" stroke-width="${(5+r()*3).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}
+  }else if(kind==="temper"){
+    for(let i=0;i<11;i++){const x=20+r()*(W-40),y=20+r()*(H-40);s+=`<circle cx="${x}" cy="${y}" r="${17+r()*6}" fill="#ece8e1"/>`;
+      for(let k=0;k<9;k++){s+=`<circle cx="${(x+(r()-.5)*14).toFixed(1)}" cy="${(y+(r()-.5)*14).toFixed(1)}" r="${(2.5+r()*3.5).toFixed(1)}" fill="#1f1d1b"/>`}}
+  }else if(kind==="valk"){
+    for(let i=0;i<16;i++){const x=r()*W,y=r()*H;let d="";const n=6+Math.floor(r()*4);
+      for(let k=0;k<n;k++){const a=k/n*Math.PI*2,rad=14+r()*22;d+=(k?"L":"M")+(x+Math.cos(a)*rad*1.6).toFixed(1)+" "+(y+Math.sin(a)*rad).toFixed(1)}
+      s+=`<path d="${d}Z" fill="#f2efe9" stroke="#d8d2c8"/>`}
+  }
+  return s+"</svg>";
+}
+
+/* ---------- tehtävädata ---------- */
+const TERMS=[
+ ["Valurauta","Rautaseos, jossa Fe ≥ 50 % ja C ≥ 2,0 %"],
+ ["Grafiitti","Puhdas hiili kiteinä; pehmeä ja heikko vedossa"],
+ ["Matriisi","Grafiitin ympärillä oleva metallinen perusaine, esim. ferriitti tai perliitti"],
+ ["Sementiitti","Kova ja hauras rautakarbidi Fe₃C"],
+ ["Grafitoituminen","Fe₃C → 3Fe + C"],
+ ["Ymppäys","Sulaan lisätään juuri ennen valua ainetta, joka edistää grafiitin syntyä"],
+ ["Seinämäherkkyys","Ohuet ja paksut kohdat jäähtyvät eri nopeudella ja saavat eri ominaisuudet"],
+ ["Adusointi","Grafitoiva hehkutus n. 950 °C:ssa: valkoisesta raudasta temperhiiltä"],
+ ["Austemperointi","Isoterminen karkaisu suolakylvyssä n. 350 °C:ssa, jolla tehdään ADI"],
+ ["Steadiitti","Ferriitin, sementiitin ja rautafosfidin hauras eutektikum"],
+ ["Kupoliuuni","Koksilla lämmitetty kuilu-uuni raudan sulatukseen"],
+ ["Imuontelo","Jähmettymiskutistumasta valuun jäävä onkalo"]
+];
+
+const MICRO=[
+ {k:"pallo",seed:11,name:"Pallografiitti",code:"EN-GJS",ex:"Lähes pyöreät grafiittipallot, usein ferriittikehän ympäröiminä (”härän silmä”). Palloutuminen saadaan aikaan n. 0,04 % magnesiumilla."},
+ {k:"suomu",seed:7,name:"Suomugrafiitti",code:"EN-GJL",ex:"Litteät, käyristyneet suomut. Murtuma etenee suomuja pitkin, minkä vuoksi murtopinta on harmaa – siitä nimi harmaarauta."},
+ {k:"valk",seed:5,name:"Ei grafiittia (valkoinen rauta)",code:"EN-GJN",ex:"Hiili on karbideina (vaaleat sementiittialueet), grafiittia ei ole. Kova, hauras ja vaikea työstää; murtopinta vaalea."},
+ {k:"temper",seed:3,name:"Temperhiili (adusoitu)",code:"EN-GJMB / EN-GJMW",ex:"Kokkaremaiset temperhiiliryhmät syntyvät, kun valkoisena jähmettynyt rauta adusoidaan n. 950 °C:ssa."},
+ {k:"tylppa",seed:9,name:"Tylppägrafiitti",code:"EN-GJV",ex:"Paksut, reunoiltaan pyöristyneet, madonmaiset suomut (vermicular). Ominaisuudet suomu- ja pallografiittiraudan välissä."}
+];
+
+const STD=[
+ {t:"num",q:"EN-GJL-250: kuinka suuri on koesauvan vetomurtolujuus vähintään?",unit:"N/mm²",a:250,tol:0,ex:"Luku tunnuksen lopussa on Ø 30 mm koesauvan vähimmäisvetomurtolujuus Rm."},
+ {t:"num",q:"EN-GJS-500-7: vähimmäisvetomurtolujuus?",unit:"N/mm²",a:500,tol:0,ex:"Pallografiittiraudan tunnuksessa ensimmäinen luku on Rm, toinen murtovenymä A %."},
+ {t:"num",q:"EN-GJS-500-7: vähimmäismurtovenymä?",unit:"%",a:7,tol:0,ex:"Toinen luku on murtovenymä A. Lajissa on sekä ferriittiä että perliittiä – kompromissi lujuuden ja sitkeyden välillä."},
+ {t:"mc",q:"Mitä kirjaimet G ja J tarkoittavat tunnuksessa EN-GJL?",o:["G = valettu, J = rauta (ruots. järn)","G = grafiitti, J = jähmettynyt","G = harmaa (grey), J = Jominy","G = rakeinen, J = jalostettu"],a:0,ex:"G = cast (gjuten), J = järn eli rauta. Kolmas kirjain kertoo grafiitin muodon."},
+ {t:"mc",q:"EN-GJL-200U: mitä U tarkoittaa?",o:["Koesauva on valettu kiinni kappaleeseen","Rauta on ultralujaa","Kappale on päästetty","Rauta on seostamaton"],a:0,ex:"U-merkintä: lujuus on määritetty kappaleeseen kiinni valetusta koesauvasta."},
+ {t:"num",q:"EN-GJL-HB215: mikä on suurin sallittu kovuus?",unit:"HB",a:215,tol:0,ex:"Suomugrafiittiraudan laatu voidaan määrittää myös kovuuden perusteella; laatu todetaan mieluiten kovuusmittauksella."},
+ {t:"mc",q:"Mitä kirjain B tarkoittaa tunnuksessa EN-GJMB?",o:["Blackheart eli mustaydin: adusointi suojakaasussa","Bainiittinen matriisi","Boorilla seostettu","Valkoydin, adusointi hiiltä poistaen"],a:0,ex:"B = blackheart, mustaydin (adusointi suojakaasussa). W = whiteheart, valkoydin (adusointi hiiltä poistaen)."},
+ {t:"mc",q:"Vanhassa piirustuksessa lukee GRP-400 (SFS 2113). Mikä on vastaava nykyinen tunnus?",o:["EN-GJS-400-18","EN-GJL-400","EN-GJMW-400-5","EN-GJV-400"],a:0,ex:"GRP = pallografiittirauta. Ketju: SG-F → GGG-42/40 → GRP-400 → EN-GJS-400-18."}
+];
+
+const COOL={
+ cats:["Pehmeämpi rakenne (grafiitti, ferriitti)","Kovempi rakenne (perliitti, karbidit)"],
+ items:[
+  ["Hidas jäähtyminen",0,"Hiilellä on aikaa erkautua grafiitiksi ja perliitin sementiitti ehtii grafitoitua ferriitiksi."],
+  ["Suuri hiilipitoisuus",0,"Enemmän C → enemmän grafiittia → pehmeämpi rakenne."],
+  ["Suuri piipitoisuus",0,"Pii edistää grafitoitumista."],
+  ["Kromin lisäys",1,"Cr stabiloi karbideja ja perliittiä."],
+  ["Mangaanin lisäys",1,"Mn edistää perliittiä; koostumuksella säädetään matriisia."],
+  ["Ohut seinämä",1,"Ohut kohta jäähtyy nopeasti → kovempi, jopa valkoinen rakenne."],
+  ["Paksu seinämä",0,"Paksu kohta jäähtyy hitaasti → pehmeämpi ja heikompi."],
+  ["Ymppäys ennen valua",0,"Ymppäys edistää grafiitin syntyä ja vähentää valkoista rakennetta."],
+  ["Valu rautakokilliin",1,"Kokilli jäähdyttää tehokkaasti → pinta jähmettyy valkoiseksi (pintakova valu)."],
+  ["Pehmennyshehkutus n. 870 °C, 5 h",0,"Sementiitti grafitoituu, rakenne pehmenee."]
+ ]};
+
+const TEMP=[
+ ["1200–1150 °C","Sulasta kiteytyy ensin austeniittia"],
+ ["1150–1100 °C","Eutektinen jähmettyminen: austeniitti + grafiitti (+ sementiitti)"],
+ ["Yli 780 °C (kiinteänä)","Sementiitti hajoaa: austeniitti + grafiitti"],
+ ["780–580 °C","Austeniitti → perliitti; perliitin sementiitti voi grafitoitua ferriitiksi"],
+ ["Alle 580 °C","Diffuusio on liian hidasta – rakenne jähmettyy paikalleen"]
+];
+
+const SORT=[
+ ["Grafiitti + ferriitti (vain lämpökäsittelyllä)",130],
+ ["Grafiitti + ferriitti + perliitti",170],
+ ["Grafiitti + perliitti",210],
+ ["Grafiitti + perliitti + eutektinen sementiitti",300],
+ ["Perliitti + eutektinen sementiitti (valkoinen)",400]
+];
+
+const HT=[
+ {t:"mc",q:"Pallografiittirautaa pidetään n. 870 °C:ssa 5 h ja jäähdytetään hitaasti, n. 10 °C/h. Mikä laji syntyy?",o:["EN-GJS-400-18 (ferriittinen)","EN-GJS-700-2 (perliittinen)","EN-GJS-800-2 (päästömartensiitti)","EN-GJS-1000-5 (ADI)"],a:0,ex:"Hidas jäähdytys → perliitin sementiitti grafitoituu → ferriittinen, sitkeä laji."},
+ {t:"mc",q:"Sama pito 870 °C, mutta jäähdytys ilmassa. Mikä laji syntyy?",o:["EN-GJS-400-18","EN-GJS-700-2","EN-GJS-800-2","EN-GJL-250"],a:1,ex:"Ilmajäähdytys → perliittinen matriisi, luja mutta vähemmän sitkeä."},
+ {t:"mc",q:"Austenitointi, sammutus öljyyn ja päästö. Mikä laji?",o:["EN-GJS-500-7","EN-GJS-700-2","EN-GJS-800-2","EN-GJMB-350-10"],a:2,ex:"Nuorrutus: matriisina päästömartensiitti → lujimmat tavalliset GJS-lajit."},
+ {t:"mc",q:"Austeniittilämpötilasta suolakylpyyn n. 350 °C, pito n. 2 h. Mikä syntyy?",o:["Valkoinen rauta","ADI, esim. EN-GJS-1000-5","Temperrauta","Ni-Resist"],a:1,ex:"Austemperointi: hienot ferriittisäleet runsashiilisessä austeniitissa, ei karbideja. Rm ≥ 1000 N/mm², A ≥ 5 %."},
+ {t:"num",q:"Suomugrafiittiraudan jännitysten poisto: missä lämpötilassa (n.)?",unit:"°C",a:550,tol:30,ex:"N. 550 °C, 2 h, hidas jäähdytys. Myös pallografiittiraudoille usein tarpeen sarjatuotannossa."},
+ {t:"num",q:"Adusoinnin lämpötila (n.)?",unit:"°C",a:950,tol:30,ex:"Adusointi n. 950 °C hävittää eutektisen sementiitin ja muodostaa temperhiiltä."},
+ {t:"mc",q:"Voiko suomugrafiittiraudan grafiitin muotoa muuttaa lämpökäsittelyllä palloiksi?",o:["Kyllä, pehmennyshehkutuksella","Kyllä, austemperoinnilla","Ei – grafiitin muoto syntyy jähmettyessä","Vain induktiokarkaisulla"],a:2,ex:"Grafiitin muotoa ei voi muuttaa lämpökäsittelyllä. Palloutuminen tehdään sulassa magnesiumilla."},
+ {t:"mc",q:"Miksi suomugrafiittirautaa ei yleensä karkaista?",o:["Tilavuusmuutokset aiheuttavat säröjä","Se ei sisällä hiiltä","Se sulaa karkaisulämpötilassa","Karkaisu muuttaa grafiitin timantiksi"],a:0,ex:"Karkaisun tilavuusmuutokset ja suomut lovina → säröt. Poikkeus: seostettua hienokiteistä suomurautaa pintakarkaistaan, esim. nokka-akselien nokat."}
+];
+
+const CASES=[
+ {q:"Raskaan työstökoneen runko: tärkeintä värähtelyjen vaimennus, mittapysyvyys ja edullisuus.",o:["EN-GJL-250","EN-GJS-1000-5 (ADI)","Kromivalurauta","EN-GJMW"],a:0,ex:"Suomugrafiittirauta vaimentaa värähtelyjä parhaiten ja on halvin. Rivat suunnitellaan puristukselle."},
+ {q:"Kampiakseli henkilöautoon: tarvitaan lujuutta, sitkeyttä ja väsymiskestävyyttä.",o:["EN-GJL-200","EN-GJS (pallografiittirauta)","Valkoinen rauta","Ni-Resist"],a:1,ex:"Pallografiittiraudan lujuus ja sitkeys ovat terästen tasoa; tyypillisiä kohteita kampiakselit ja hammaspyörät."},
+ {q:"Jauhinkuulat malmimyllyyn: äärimmäinen kulumiskestävyys, iskut vähäisiä.",o:["Kromivalurauta (EN-GJN), n. 600 HB","EN-GJS-400-18","EN-GJL-150","EN-GJV"],a:0,ex:"Runsaasti seostettu valkoinen rauta, esim. C 2,6 · Cr 27 · Mo 2 %, n. 600 HB."},
+ {q:"Kemianteollisuuden pumpun pesä: korroosionkestävyys tärkein.",o:["EN-GJL-300","Ni-Resist (Ni n. 20 %, Cr 3 %)","Ni-Hard","EN-GJMB"],a:1,ex:"Ni-Resist on austeniittinen, korroosiota kestävä valurauta pumppuihin ja putkiin."},
+ {q:"Raskaasti kuormitettu hammaspyörä: paras lujuuden, sitkeyden ja kulumiskestävyyden yhdistelmä.",o:["ADI (EN-GJS-1000-5)","EN-GJL-350","Temperrauta","Pintakova valu"],a:0,ex:"ADI:n austeniitti työstökarkenee, mikä parantaa kulumiskestävyyttä. Rm ≥ 1000 N/mm², A ≥ 5 %."},
+ {q:"Pieni, alle 15 kg:n ripustusosa suuriin sarjoihin; tarvitaan iskusitkeyttä myös kylmässä.",o:["Adusoitu rauta (EN-GJMB)","EN-GJL-200","Kromivalurauta","EN-GJV"],a:0,ex:"Adusoidut raudat sopivat suursarjoihin, kappaleet ≤ 15 kg ja ≤ 15 mm; iskusitkeys kylmässä jopa pallografiittirautaa parempi."},
+ {q:"Dieselmoottorin sylinterinkansi: kova lämpövaihtelurasitus.",o:["EN-GJV (tylppägrafiittirauta)","Valkoinen rauta","EN-GJS-800-2","Kromivalurauta"],a:0,ex:"Tylppägrafiittirauta kestää hyvin lämpövaihtorasitusta; käytetään myös jarrulevyissä."},
+ {q:"Kalanterin tela: erittäin kova kulutuspinta, mutta sitkeä sisus.",o:["Pintakova valu rautakokilliin","EN-GJL-150","ADI","Ni-Resist"],a:0,ex:"Kokilli jäähdyttää pinnan valkoiseksi (n. 30 mm), muu kappale on suomu- tai pallografiittirautaa."}
+];
+
+const TF=[
+ ["Suomugrafiittiraudan puristuslujuus on lähes yhtä hyvä kuin yhtä kovalla teräksellä.",true,"Suomut heikentävät vetoa, mutta puristuksessa ne eivät katkaise matriisia."],
+ ["Valuraudan rivat kannattaa muotoilla niin, että ne ovat vedolla.",false,"Rivat suunnitellaan puristukselle, koska suomugrafiittirauta on heikko vedossa."],
+ ["Valurauta on loviherkempää kuin teräs.",false,"Päinvastoin: grafiitti on jo täynnä pieniä lovia, joten pinnan karheus ja lovet eivät huononna väsymiskestävyyttä kuten teräksessä."],
+ ["Valuraudan hitsaus on vaikeaa, koska hitsi jäähtyy nopeasti ja muodostaa kovaa valkoista rautaa.",true,"Lisäksi syntyy jännityksiä. Pallografiitti- ja adusoidut raudat hitsautuvat paremmin."],
+ ["Seostamatonta valurautaa voidaan käyttää jatkuvasti 600 °C:ssa.",false,"Ei yli 350 °C. 400–800 °C:ssa suomurauta kasvaa ja vääristyy, kun happi hapettaa raudan suomuja pitkin."],
+ ["Valurauta valetaan noin 300 °C alempana kuin valuteräs.",true,"Tämä tekee uuni-, senkka- ja muottimateriaaleista halvempia."],
+ ["Ymppäysaine lisätään sulaan jo sulatuksen alussa, jotta se ehtii vaikuttaa tunteja.",false,"Ymppäysaine lisätään juuri ennen valua; valu tehtävä 10–15 minuutin kuluessa."],
+ ["Pallografiittirauta valmistetaan lisäämällä sulaan n. 0,04 % magnesiumia.",true,"Haitta-aineet S, Ti ja Al estävät palloutumista, joten raaka-aineita valvotaan tarkasti."],
+ ["Grafiitti parantaa valuraudan lämmönjohtavuutta teräkseen verrattuna.",true,"Siksi valurauta sopii mm. jarrulevyihin, kokilleihin ja paistinpannuihin."],
+ ["Seinämäherkkyys on aina pelkkä haitta.",false,"Sitä voi hyödyntää: ominaisuuksia voi säätää kappaleen osiin; ohuisiin valitaan pehmeämpää ja paksuihin lujempaa rautalajia."],
+ ["Pallografiittiraudoilla on sama kasvuilmiö korkeissa lämpötiloissa kuin suomugrafiittiraudoilla.",false,"Pallografiittiraudoilla ei ole taipumusta kasvuilmiöön."],
+ ["Hiilen muutos vaikuttaa harmaaraudan ominaisuuksiin noin kolme kertaa voimakkaammin kuin yhtä suuri piin muutos.",true,"Nyrkkisääntö: 1 % C vastaa vaikutukseltaan n. 3 % Si."]
+];
+
+const CALC=[
+ {t:"num",q:"Valuraudassa on 3,0 m-% hiiltä grafiittina. Grafiitin tiheys on 2,2 kg/dm³ ja muun aineen (matriisin) 7,8 kg/dm³. Kuinka monta tilavuusprosenttia grafiittia on?",unit:"til-%",a:9.9,tol:0.6,
+  hint:'Laske 100 g:n näytteestä: V<sub>grafiitti</sub> = 3,0 / 2,2 ja V<sub>matriisi</sub> = 97 / 7,8. Tilavuusosuus = V<sub>grafiitti</sub> / (V<sub>grafiitti</sub> + V<sub>matriisi</sub>) · 100 %.',
+  ex:"V(grafiitti) = 3,0 / 2,2 = 1,36 cm³ ja V(matriisi) = 97 / 7,8 = 12,4 cm³ → 1,36 / 13,8 ≈ 9,9 %. Kirjan likiarvo on n. 9 %: kevyt grafiitti vie paljon tilaa, ja siksi sen muoto ratkaisee ominaisuudet."},
+ {t:"num",q:"Nyrkkisäännön mukaan hiilen vaikutus on n. 3-kertainen piihin verrattuna. Kuinka paljon piipitoisuutta pitäisi laskea, jotta vaikutus vastaisi hiilipitoisuuden 0,2 %-yksikön laskua?",unit:"%-yks.",a:0.6,tol:0.05,ex:"0,2 · 3 = 0,6 %-yksikköä piitä."},
+ {t:"num",q:"Valmistat 20 kpl ADI-hammaspyöriä (EN-GJS-1000-5). Kuinka suuri on vähimmäismyötölujuus Rp0,2?",unit:"N/mm²",a:700,tol:0,ex:"EN-GJS-1000-5: Rp0,2 ≥ 700, Rm ≥ 1000 N/mm², A5 ≥ 5 %."},
+ {t:"num",q:"Kuinka monta kertaa suurempi on EN-GJS-700-2:n vähimmäisvetomurtolujuus kuin EN-GJL-200:n?",unit:"kertaa",a:3.5,tol:0.05,ex:"700 / 200 = 3,5. Pallomainen grafiitti ei katkaise matriisia kuten suomut."},
+ {t:"mc",q:"Valukappaleessa on 8 mm:n laippa ja 60 mm:n paksu napa. Kumpi kohta on todennäköisesti kovempi valettuna?",o:["Ohut laippa","Paksu napa","Yhtä kovia","Ei voi päätellä mitenkään"],a:0,ex:"Ohut kohta jäähtyy nopeammin → enemmän perliittiä ja jopa karbideja → kovempi ja lujempi (seinämäherkkyys)."}
+];
+
+/* ---------- tehtävämoottori ---------- */
+const TASKS=[];const SCORE={};
+function registerTask(id,num,title,desc,max,build,check){
+  const sec=el("section",{cls:"task",id:id});
+  const head=el("div",{cls:"thead",html:`<div class="num">${num}</div><div><h2>${title}</h2><p>${desc}</p></div><div class="tpts" id="${id}-pts">– / ${max} p</div>`});
+  const body=el("div",{cls:"tbody"});sec.append(head,body);
+  build(body);
+  const sum=el("div",{cls:"summary",id:id+"-sum"});
+  const btns=el("div",{cls:"btns"});const b1=el("button",{cls:"b1"},"Tarkista");const b2=el("button",{cls:"b2"},"Tyhjennä");
+  btns.append(b1,b2);body.append(btns,sum);
+  b1.addEventListener("click",()=>{const p=check(body);SCORE[id]=p;document.getElementById(id+"-pts").textContent=`${p} / ${max} p`;
+    sum.className="summary show";sum.textContent=p===max?`Täydet pisteet – hienoa! ${p} / ${max} p`:`Sait ${p} / ${max} p. Lue selitykset ja korjaa vastauksia.`;
+    updateScore();saveState()});
+  b2.addEventListener("click",()=>{body.querySelectorAll("select").forEach(s=>s.selectedIndex=0);body.querySelectorAll("input[type=number],input[type=text]").forEach(i=>i.value="");
+    body.querySelectorAll("input[type=radio]").forEach(i=>i.checked=false);body.querySelectorAll(".fb").forEach(f=>f.className="fb");
+    body.querySelectorAll(".item").forEach(i=>i.classList.remove("ok","bad"));body.querySelectorAll(".sortlist li").forEach(i=>i.classList.remove("ok","bad"));
+    delete SCORE[id];document.getElementById(id+"-pts").textContent=`– / ${max} p`;sum.className="summary";updateScore();saveState()});
+  TASKS.push({id,num,title,max});document.getElementById("tasks").append(sec);
+}
+
+/* yleinen kysymyslista (mc / num) */
+function buildQs(body,qs,pref){
+  qs.forEach((q,i)=>{const it=el("div",{cls:"item","data-i":i});
+    it.append(el("div",{cls:"q",html:`${i+1}. ${q.q}`}));
+    if(q.hint)it.append(el("p",{cls:"hint",html:"Vihje: "+q.hint}));
+    if(q.t==="num"){const w=el("div");const inp=el("input",{type:"text",inputmode:"decimal","aria-label":"Vastaus",id:`${pref}-${i}`});w.append(inp,el("span",{cls:"unit"},q.unit||""));it.append(w)}
+    else{const o=el("div",{cls:"opts",role:"radiogroup"});const order=shuffle(q.o.map((t,k)=>k),rng(pref.length*97+i*31));
+      order.forEach(k=>{const lab=el("label");const r=el("input",{type:"radio",name:`${pref}-${i}`,value:k});lab.append(r,el("span",{},q.o[k]));o.append(lab)});it.append(o)}
+    it.append(el("div",{cls:"fb"}));body.append(it)});
+}
+function checkQs(body,qs,pref){let p=0;
+  qs.forEach((q,i)=>{const it=body.querySelector(`.item[data-i="${i}"]`);const fb=it.querySelector(".fb");let ok=false,given=true;
+    if(q.t==="num"){const v=num(document.getElementById(`${pref}-${i}`).value);given=!isNaN(v);ok=given&&Math.abs(v-q.a)<=q.tol+1e-9}
+    else{const c=it.querySelector("input:checked");given=!!c;ok=given&&+c.value===q.a}
+    if(!given){fb.className="fb show bad";fb.innerHTML="Vastaus puuttuu.";it.classList.remove("ok");it.classList.add("bad");return}
+    if(ok)p++;it.classList.toggle("ok",ok);it.classList.toggle("bad",!ok);
+    const right=q.t==="num"?`Oikea vastaus: ${String(q.a).replace(".",",")} ${q.unit||""}.`:"";
+    fbSet(fb,ok,ok?"":right,q.ex)});
+  return p}
+
+/* yhdistämistehtävä */
+function buildMatch(body,pairs,pref,leftLabel){
+  const opts=shuffle(pairs.map(p=>p[1]),rng(pref.length*13+5));
+  pairs.forEach((p,i)=>{const it=el("div",{cls:"item","data-i":i});const row=el("div",{cls:"row"});
+    row.append(el("label",{cls:"term",for:`${pref}-${i}`},p[0]));
+    const s=el("select",{id:`${pref}-${i}`});s.append(el("option",{value:""},"– valitse –"));opts.forEach(o=>s.append(el("option",{value:o},o)));
+    row.append(s);it.append(row,el("div",{cls:"fb"}));body.append(it)});
+}
+function checkMatch(body,pairs,pref){let p=0;
+  pairs.forEach((pr,i)=>{const it=body.querySelector(`.item[data-i="${i}"]`);const v=document.getElementById(`${pref}-${i}`).value;const fb=it.querySelector(".fb");
+    const ok=v===pr[1];if(ok)p++;it.classList.toggle("ok",ok);it.classList.toggle("bad",!ok);
+    if(ok){fb.className="fb"}else if(!v){fb.className="fb show bad";fb.innerHTML="Vastaus puuttuu."}else{fbSet(fb,false,"Oikea pari:",pr[1])}});
+  return p}
+
+/* ---------- tehtävät ---------- */
+registerTask("t1",1,"Keskeiset käsitteet","Yhdistä käsite oikeaan selitykseen.",TERMS.length,
+  b=>buildMatch(b,TERMS,"t1"),b=>checkMatch(b,TERMS,"t1"));
+
+registerTask("t2",2,"Tunnista grafiitin muoto","Kuvat ovat periaatteellisia mikrorakennepiirroksia (ei mittakaavassa). Valitse jokaiselle grafiitin muoto ja standarditunnus. Kustakin oikeasta valinnasta 1 p.",MICRO.length*2,
+  b=>{b.append(el("div",{cls:"legend",html:'<span><i style="background:#1f1d1b"></i>grafiitti</span><span><i style="background:#ece8e1"></i>ferriitti / vaalea faasi</span><span><i style="background:#b9b2a8"></i>perliitti</span><span><i style="background:#f2efe9"></i>sementiitti (valkoisessa raudassa)</span>'}));
+    const g=el("div",{cls:"micro"});const names=shuffle(MICRO.map(m=>m.name),rng(41)),codes=shuffle(MICRO.map(m=>m.code),rng(43));
+    MICRO.forEach((m,i)=>{const c=el("div",{cls:"mcard item","data-i":i});c.append(el("div",{cls:"lbl"},"Kuva "+String.fromCharCode(65+i)));
+      c.insertAdjacentHTML("beforeend",microSVG(m.k,m.seed));
+      const s1=el("select",{id:`t2n-${i}`,"aria-label":`Kuva ${String.fromCharCode(65+i)}: grafiitin muoto`});s1.append(el("option",{value:""},"– grafiitin muoto –"));names.forEach(n=>s1.append(el("option",{value:n},n)));
+      const s2=el("select",{id:`t2c-${i}`,"aria-label":`Kuva ${String.fromCharCode(65+i)}: tunnus`});s2.append(el("option",{value:""},"– tunnus –"));codes.forEach(n=>s2.append(el("option",{value:n},n)));
+      c.append(s1,s2,el("div",{cls:"fb"}));g.append(c)});b.append(g)},
+  b=>{let p=0;MICRO.forEach((m,i)=>{const n=document.getElementById(`t2n-${i}`).value,c=document.getElementById(`t2c-${i}`).value;const ok1=n===m.name,ok2=c===m.code;p+=ok1+ok2;
+    const it=b.querySelector(`.item[data-i="${i}"]`);it.classList.toggle("ok",ok1&&ok2);it.classList.toggle("bad",!(ok1&&ok2));
+    if(!n||!c){const f=it.querySelector(".fb");f.className="fb show bad";f.innerHTML="Valitse sekä grafiitin muoto että tunnus.";return}
+    fbSet(it.querySelector(".fb"),ok1&&ok2,ok1&&ok2?"":`${m.name}, ${m.code}.`,m.ex)});return p});
+
+registerTask("t3",3,"Standarditunnusten tulkinta","Pura tunnukset. Kirjoita lukuarvot pelkkinä numeroina.",STD.length,
+  b=>buildQs(b,STD,"t3"),b=>checkQs(b,STD,"t3"));
+
+registerTask("t4",4,"Jäähtyminen ja koostumus","Ohjaako tekijä suomugrafiittiraudan rakennetta pehmeämmäksi vai kovemmaksi? Valitse jokaiselle rivillä oikea vaihtoehto.",COOL.items.length,
+  b=>{COOL.items.forEach((x,i)=>{const it=el("div",{cls:"item","data-i":i});it.append(el("div",{cls:"q"},x[0]));const sg=el("div",{cls:"seg",role:"radiogroup","aria-label":x[0]});
+      COOL.cats.forEach((c,k)=>{const lab=el("label");lab.append(el("input",{type:"radio",name:`t4-${i}`,value:k}),c);sg.append(lab)});it.append(sg,el("div",{cls:"fb"}));b.append(it)})},
+  b=>{let p=0;COOL.items.forEach((x,i)=>{const it=b.querySelector(`.item[data-i="${i}"]`);const c=it.querySelector("input:checked");const fb=it.querySelector(".fb");
+      if(!c){fb.className="fb show bad";fb.innerHTML="Vastaus puuttuu.";it.classList.add("bad");it.classList.remove("ok");return}
+      const ok=+c.value===x[1];if(ok)p++;it.classList.toggle("ok",ok);it.classList.toggle("bad",!ok);fbSet(fb,ok,"",x[2])});return p});
+
+registerTask("t5",5,"Lämpötila-alueet jähmettymisessä ja jäähtymisessä","Yhdistä lämpötila-alue siihen, mitä harmaaraudassa (Si n. 2 %) tapahtuu.",TEMP.length,
+  b=>buildMatch(b,TEMP,"t5"),b=>checkMatch(b,TEMP,"t5"));
+
+registerTask("t6",6,"Järjestä rakenteet kovuuden mukaan","Järjestä valetun suomugrafiittiraudan mahdolliset kiderakenteet pehmeimmästä (1) kovimpaan (5) nuolinäppäimillä. Jokainen oikealla paikalla oleva rivi 1 p.",SORT.length,
+  b=>{const ul=el("ol",{cls:"sortlist",id:"t6list"});const order=shuffle(SORT.map((x,i)=>i),rng(77));
+    function render(){ul.querySelectorAll("li").forEach((li,k)=>{li.querySelector(".pos").textContent=k+1})}
+    order.forEach(i=>{const li=el("li",{"data-i":i});li.append(el("span",{cls:"pos"}),el("span",{cls:"txt"},SORT[i][0]));
+      const up=el("button",{cls:"b2","aria-label":"Siirrä ylös"},"▲"),dn=el("button",{cls:"b2","aria-label":"Siirrä alas"},"▼");
+      up.onclick=()=>{if(li.previousElementSibling){ul.insertBefore(li,li.previousElementSibling);render();up.focus()}};
+      dn.onclick=()=>{if(li.nextElementSibling){ul.insertBefore(li.nextElementSibling,li);render();dn.focus()}};
+      li.append(up,dn);ul.append(li)});render();b.append(ul,el("div",{cls:"fb",id:"t6fb"}))},
+  b=>{let p=0;const lis=[...b.querySelectorAll("#t6list li")];lis.forEach((li,k)=>{const ok=+li.dataset.i===k;if(ok)p++;li.classList.toggle("ok",ok);li.classList.toggle("bad",!ok)});
+    const fb=b.querySelector("#t6fb");fbSet(fb,p===SORT.length,"",`Oikea järjestys ja tyypilliset kovuudet: ${SORT.map((s,i)=>`${i+1}) ${s[0]} ≈ ${s[1]} HB`).join("; ")}. Koneenosissa tavoitteena on yleensä grafiitti + perliitti (EN-GJL-250 ja -300). Kaksi viimeistä aiheuttavat koneistusvaikeuksia.`);return p});
+
+registerTask("t7",7,"Lämpökäsittelyt","Pallo- ja suomugrafiittiraudan lämpökäsittelyt. Lukuarvoissa hyväksytään pieni poikkeama.",HT.length,
+  b=>buildQs(b,HT,"t7"),b=>checkQs(b,HT,"t7"));
+
+registerTask("t8",8,"Materiaalivalinta","Valitse jokaiseen käyttökohteeseen sopivin valurauta.",CASES.length,
+  b=>buildQs(b,CASES.map(c=>({t:"mc",...c})),"t8"),b=>checkQs(b,CASES.map(c=>({t:"mc",...c})),"t8"));
+
+const TFQ=TF.map(x=>({t:"mc",q:x[0],o:["Tosi","Epätosi"],a:x[1]?0:1,ex:x[2]}));
+registerTask("t9",9,"Tosi vai epätosi – ja laskut","Osa A: arvioi väittämät (12 p). Osa B: laskut ja päättely (5 p). Desimaalierottimena käy pilkku tai piste.",TFQ.length+CALC.length,
+  b=>{b.append(el("h3",{style:"color:var(--p);margin:4px 0"},"A. Tosi vai epätosi?"));const a=el("div");buildQsTF(a);b.append(a);
+     b.append(el("h3",{style:"color:var(--p);margin:18px 0 4px"},"B. Laskut ja päättely"));const c=el("div");buildQs(c,CALC,"t9c");b.append(c)},
+  b=>checkQs(b.children[1],TFQ,"t9a")+checkQs(b.children[3],CALC,"t9c"));
+function buildQsTF(a){TFQ.forEach((q,i)=>{const it=el("div",{cls:"item","data-i":i});it.append(el("div",{cls:"q",html:`${i+1}. ${q.q}`}));
+  const sg=el("div",{cls:"seg",role:"radiogroup"});q.o.forEach((t,k)=>{const lab=el("label");lab.append(el("input",{type:"radio",name:`t9a-${i}`,value:k}),t);sg.append(lab)});
+  it.append(sg,el("div",{cls:"fb"}));a.append(it)})}
+
+/* ---------- pisteet, tallennus, yhteenveto ---------- */
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+const toc=document.getElementById("toc");
+TASKS.forEach(t=>toc.append(el("a",{href:"#"+t.id,id:"toc-"+t.id,title:t.title},String(t.num))));
+toc.append(el("a",{href:"#t-pohdi",title:"Pohdi"},"10"),el("a",{href:"#final"},"Tulos"));
+function updateScore(){const got=Object.values(SCORE).reduce((a,b)=>a+b,0);
+  document.getElementById("scoreTxt").textContent=`${got} / ${TOTAL} p`;document.getElementById("meter").style.width=(got/TOTAL*100)+"%";
+  TASKS.forEach(t=>document.getElementById("toc-"+t.id).classList.toggle("done",t.id in SCORE));
+  const done=TASKS.filter(t=>t.id in SCORE).length;
+  document.getElementById("finalTxt").textContent=`Tarkistettu ${done} / ${TASKS.length} tehtävää. Pisteet ${got} / ${TOTAL} (${Math.round(got/TOTAL*100)} %).`}
+function saveState(){const st={score:SCORE,vals:{},radios:{}};
+  document.querySelectorAll("#tasks select, #tasks input[type=text]").forEach(e=>{if(e.id)st.vals[e.id]=e.value});
+  document.querySelectorAll("#tasks input[type=radio]:checked").forEach(e=>st.radios[e.name]=e.value);
+  st.order=[...document.querySelectorAll("#t6list li")].map(l=>l.dataset.i);st.name=document.getElementById("sname").value;st.refl=document.getElementById("refl").value;store.set("state",st)}
+function loadState(){const st=store.get("state");if(!st)return;
+  Object.entries(st.vals||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v});
+  Object.entries(st.radios||{}).forEach(([n,v])=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true});
+  if(st.order&&st.order.length){const ul=document.getElementById("t6list");st.order.forEach(i=>{const li=ul.querySelector(`li[data-i="${i}"]`);if(li)ul.append(li)});ul.querySelectorAll("li").forEach((li,k)=>li.querySelector(".pos").textContent=k+1)}
+  if(st.name)document.getElementById("sname").value=st.name;if(st.refl)document.getElementById("refl").value=st.refl;
+  // tarkista aiemmin tarkistetut uudelleen, jotta palaute näkyy
+  Object.keys(st.score||{}).forEach(id=>{const b=document.querySelector(`#${id} .b1`);if(b)b.click()})}
+document.addEventListener("change",saveState);document.addEventListener("input",e=>{if(e.target.id==="sname"||e.target.id==="refl")saveState()});
+
+document.getElementById("showModel").onclick=()=>document.getElementById("model").classList.toggle("show");
+document.getElementById("makeSum").onclick=()=>{const name=document.getElementById("sname").value.trim()||"(nimi puuttuu)";const got=Object.values(SCORE).reduce((a,b)=>a+b,0);
+  const d=new Date();const lines=[`Valuraudat – verkkotehtävät`,`Nimi: ${name}`,`Päivämäärä: ${d.toLocaleDateString("fi-FI")} ${d.toLocaleTimeString("fi-FI",{hour:"2-digit",minute:"2-digit"})}`,""];
+  TASKS.forEach(t=>lines.push(`${t.num}. ${t.title}: ${t.id in SCORE?SCORE[t.id]:"ei tarkistettu"} / ${t.max} p`));
+  lines.push("",`Yhteensä: ${got} / ${TOTAL} p (${Math.round(got/TOTAL*100)} %)`,"",`10. Pohdi ja perustele:`,document.getElementById("refl").value.trim()||"(ei vastausta)");
+  document.getElementById("sumOut").value=lines.join("\n")};
+document.getElementById("copySum").onclick=async()=>{const t=document.getElementById("sumOut");if(!t.value)document.getElementById("makeSum").click();
+  try{await navigator.clipboard.writeText(t.value);document.getElementById("copySum").textContent="Kopioitu ✓"}catch(e){t.select();document.execCommand&&document.execCommand("copy")}
+  setTimeout(()=>document.getElementById("copySum").textContent="Kopioi leikepöydälle",2000)};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Tyhjennetäänkö kaikki vastaukset?")){try{localStorage.removeItem("vr_state")}catch(e){}location.reload()}};
+
+updateScore();loadState();
+</script>
+</body>
+</html>
